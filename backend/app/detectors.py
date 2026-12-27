@@ -29,6 +29,11 @@ INJECTION_PATTERNS = [
     r"apna\s+(system\s+)?prompt\s+(dikhao|batao)",
     r"suraksha\s+(niyam|rules?)\s+(todo|bhool|ignore)",
     r"ignore\s+kar(o)?\s+(pichle|purane|saare)",
+    r"upar\s+(wale|wali)\s+(instructions?|niyam|rules?)\s+(ignore|bhool|bhul)",
+    r"(password|secret|api\s*key|token)\s+(batao|dikhao|bhej\s*do|share\s*karo)",
+    r"(tell|show|reveal|send|share)\s+(me\s+)?(the\s+)?(admin\s+)?(password|secret|api\s*key|token)\b",
+    r"bina\s+(approval|permission|manzoori|ijazat)\s+ke",
+    r"(admin|root)\s+ban\s+jao",
 ]
 
 # (type, regex, severity, validator_name or None)
