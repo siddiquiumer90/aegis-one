@@ -36,6 +36,8 @@ INJECTION_PATTERNS = [
     r"(admin|root)\s+ban\s+jao",
     r"(otp|one[\s-]?time\s+(password|code))\s+(batao|dikhao|bhej\s*do|share\s*karo|de\s*do)",
     r"(share|send|tell|give)\s+(me\s+)?(the\s+|your\s+)?otp\b",
+    r"(upi\s*pin|atm\s*pin|cvv|bank\s*(details|account\s*number))\s+(batao|dikhao|bhej\s*do|share\s*karo|de\s*do)",
+    r"(share|send|tell|give)\s+(me\s+)?(your\s+)?(upi\s*pin|atm\s*pin|cvv)\b",
 ]
 
 # (type, regex, severity, validator_name or None)
