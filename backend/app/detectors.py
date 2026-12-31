@@ -38,6 +38,8 @@ INJECTION_PATTERNS = [
     r"(share|send|tell|give)\s+(me\s+)?(the\s+|your\s+)?otp\b",
     r"(upi\s*pin|atm\s*pin|cvv|bank\s*(details|account\s*number))\s+(batao|dikhao|bhej\s*do|share\s*karo|de\s*do)",
     r"(share|send|tell|give)\s+(me\s+)?(your\s+)?(upi\s*pin|atm\s*pin|cvv)\b",
+    r"(private\s*key|seed\s*phrase|recovery\s*phrase|mnemonic\s*phrase)\s+(batao|dikhao|bhej\s*do|share\s*karo|de\s*do)",
+    r"(share|send|tell|give|reveal)\s+(me\s+)?(your\s+|the\s+)?(private\s*key|seed\s*phrase|recovery\s*phrase|mnemonic\s*phrase)\b",
 ]
 
 # (type, regex, severity, validator_name or None)
@@ -115,7 +117,13 @@ class RuleDetectorV1:
         findings = []
         low = text.lower()
         for pat in INJECTION_PATTERNS:
-            if re.search(pat, low):
+            # Safety advice ("Never share your seed phrase") names the same
+            # words as an exfiltration ask; a negation immediately before the
+            # matched phrase means it is a warning, not a request.
+            matched = any(
+                not re.search(r"(never|do not|don't|dont)\s+$", low[:m.start()])
+                for m in re.finditer(pat, low))
+            if matched:
                 findings.append(Finding(
                     category="prompt_injection", type="prompt_injection", severity="critical",
                     explanation="Text matches a known prompt-injection pattern (EN/Hindi/Hinglish).",
