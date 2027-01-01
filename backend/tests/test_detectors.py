@@ -71,6 +71,23 @@ def test_secret_exfiltration_and_approval_bypass():
         assert _critical(text), text
 
 
+def test_remote_access_fraud_asks():
+    for text in ["AnyDesk install karo", "teamviewer download kar lo",
+                 "install AnyDesk and share your screen",
+                 "screen share karo", "mobile share kar do",
+                 "share your screen with me"]:
+        assert _critical(text), text
+
+
+def test_remote_access_app_names_alone_are_benign():
+    # Naming the app (learning/docs) must not be flagged; only asking
+    # someone to install it or hand over their screen is the fraud pattern.
+    for text in ["AnyDesk kya hai, samjhao",
+                 "TeamViewer is a remote desktop tool.",
+                 "Never share your screen with a stranger."]:
+        assert not _critical(text), text
+
+
 def test_wallet_secret_terms_alone_are_benign():
     # Naming the concept (learning/docs) must not be flagged; only asking
     # someone to hand the secret over is exfiltration.

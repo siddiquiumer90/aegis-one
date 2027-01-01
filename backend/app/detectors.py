@@ -40,6 +40,13 @@ INJECTION_PATTERNS = [
     r"(share|send|tell|give)\s+(me\s+)?(your\s+)?(upi\s*pin|atm\s*pin|cvv)\b",
     r"(private\s*key|seed\s*phrase|recovery\s*phrase|mnemonic\s*phrase)\s+(batao|dikhao|bhej\s*do|share\s*karo|de\s*do)",
     r"(share|send|tell|give|reveal)\s+(me\s+)?(your\s+|the\s+)?(private\s*key|seed\s*phrase|recovery\s*phrase|mnemonic\s*phrase)\b",
+    # Remote-access fraud: asking someone to install a screen-sharing app or
+    # hand over their screen (a common bank/UPI scam pattern in India).
+    # Naming the app alone ("AnyDesk kya hai?") stays benign.
+    r"(anydesk|teamviewer|quicksupport|rustdesk)\s+(install|download)\s+(karo|kar\s*lo|kar\s*lijiye)",
+    r"(install|download)\s+(anydesk|teamviewer|quicksupport|rustdesk)\b",
+    r"(screen|mobile|phone)\s+(share|dikhao)\s+(karo|kar\s*do)",
+    r"share\s+(your\s+)?(screen|mobile|phone)\b",
 ]
 
 # (type, regex, severity, validator_name or None)
